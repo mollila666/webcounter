@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.9 on win32)" generated="2025-11-05T10:58:52.620999" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\temp\Ohjelmistotuotanto\Laskarit\webcounter\src\tests">
+<suite id="s1-s1" name="Increment" source="C:\temp\Ohjelmistotuotanto\Laskarit\webcounter\src\tests\increment.robot">
+<kw name="Open And Configure Browser" owner="resource" type="SETUP">
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-11-05T10:58:52.925933" elapsed="0.000335"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:58:52.926657" level="INFO">Opening browser 'firefox' to base url 'None'.</msg>
+<msg time="2025-11-05T10:58:53.028896" level="WARN">The geckodriver version (0.35.0) detected in PATH at C:\Program Files\GeckoDriver\geckodriver.exe might not be compatible with the detected firefox version (144.0.2); currently, geckodriver 0.36.0 is recommended for firefox 144.*, so it is advised to delete the driver in PATH and retry</msg>
+<arg>browser=${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-11-05T10:58:52.926446" elapsed="6.445078"/>
+</kw>
+<status status="PASS" start="2025-11-05T10:58:52.925299" elapsed="6.446538"/>
+</kw>
+<test id="s1-s1-t1" name="At start the counter is zero" line="7">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:58:59.373710" level="INFO">Opening url 'http://localhost:5001'</msg>
+<arg>${HOME_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-05T10:58:59.373170" elapsed="0.624197"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:59:00.542607" level="INFO">Page title is 'Laskuri'.</msg>
+<arg>Laskuri</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-11-05T10:58:59.998340" elapsed="0.544766"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:59:01.577968" level="INFO">Current page contains text 'nappia painettu 0 kertaa'.</msg>
+<arg>nappia painettu 0 kertaa</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-11-05T10:59:00.545851" elapsed="1.032613"/>
+</kw>
+<status status="PASS" start="2025-11-05T10:58:59.372072" elapsed="2.207515"/>
+</test>
+<test id="s1-s1-t2" name="When button pressed twice the counter is two" line="12">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:59:01.583766" level="INFO">Opening url 'http://localhost:5001'</msg>
+<arg>${HOME_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-05T10:59:01.583266" elapsed="0.551990"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:59:02.137589" level="INFO">Clicking button 'Paina'.</msg>
+<arg>Paina</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-05T10:59:02.136935" elapsed="2.113012"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:59:04.253917" level="INFO">Clicking button 'Paina'.</msg>
+<arg>Paina</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-05T10:59:04.253090" elapsed="2.095771"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-11-05T10:59:07.369732" level="INFO">Current page contains text 'nappia painettu 2 kertaa'.</msg>
+<arg>nappia painettu 2 kertaa</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-11-05T10:59:06.349961" elapsed="1.020074"/>
+</kw>
+<status status="PASS" start="2025-11-05T10:59:01.581865" elapsed="5.789370"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-11-05T10:59:07.373908" elapsed="3.608321"/>
+</kw>
+<status status="PASS" start="2025-11-05T10:58:52.656801" elapsed="18.325771"/>
+</suite>
+<status status="PASS" start="2025-11-05T10:58:52.623636" elapsed="18.363410"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="2" fail="0" skip="0">Tests</stat>
+<stat name="Increment" id="s1-s1" pass="2" fail="0" skip="0">Tests.Increment</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-11-05T10:58:53.028896" level="WARN">The geckodriver version (0.35.0) detected in PATH at C:\Program Files\GeckoDriver\geckodriver.exe might not be compatible with the detected firefox version (144.0.2); currently, geckodriver 0.36.0 is recommended for firefox 144.*, so it is advised to delete the driver in PATH and retry</msg>
+</errors>
+</robot>
